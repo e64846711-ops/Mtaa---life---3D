@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTAA LIFE 3D</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{padding:12px;background:#087e65;text-align:center}
+#game{height:72vh;position:relative;overflow:hidden;background:linear-gradient(#73c7ed 0%,#d9edee 55%,#555d62 56%,#252b31 100%)}
+.sun{position:absolute;right:12%;top:8%;width:55px;height:55px;background:#ffdc70;border-radius:50%}
+.buildings{position:absolute;bottom:38%;width:100%;height:42%;display:flex;align-items:end;justify-content:space-around}
+.building{width:15%;height:80%;background:#bd8b64;border:3px solid #73533e;box-shadow:inset 0 0 0 3px #d9b08b}
+.building:nth-child(2){height:100%;background:#8b9ba9}
+.building:nth-child(3){height:70%;background:#d3aa71}
+.building:nth-child(4){height:90%;background:#a5a5a5}
+.windows{height:100%;background:repeating-linear-gradient(90deg,transparent 0 12px,#394c59 13px 18px,transparent 19px 30px)}
+.road{position:absolute;bottom:0;height:39%;width:100%;background:#292d32}
+.road:after{content:"";position:absolute;top:50%;width:100%;border-top:5px dashed white}
+.person{position:absolute;bottom:22%;left:45%;font-size:65px;transition:left .2s;z-index:3}
+.car{position:absolute;bottom:7%;left:12%;font-size:42px}
+.controls{display:flex;justify-content:center;gap:15px;padding:15px}
+button{background:#087e65;color:white;border:0;border-radius:12px;padding:15px 23px;font-size:18px}
+.info{text-align:center;padding:8px}
+</style>
+</head>
+<body>
+<header>
+<h2>🇰🇪 MTAA LIFE 3D</h2>
+<p>LIVE YOUR KENYAN CITY DREAM</p>
+</header>
+<div class="info">
+<span>💰 Cash: KSh 5,000</span> |
+<span>🏙️ Nairobi City</span>
+</div>
+<div id="game">
+<div class="sun"></div>
+<div class="buildings">
+<div class="building"><div class="windows"></div></div>
+<div class="building"><div class="windows"></div></div>
+<div class="building"><div class="windows"></div></div>
+<div class="building"><div class="windows"></div></div>
+</div>
+<div class="road"></div>
+<div class="person" id="person">🚶🏿</div>
+<div class="car">🚙</div>
+</div>
+<div class="controls">
+<button onclick="move(-8)">⬅️</button>
+<button onclick="move(8)">➡️</button>
+<button onclick="work()">💼 WORK</button>
+</div>
+<div class="info" id="message">Welcome to Mtaa Life! Explore your city.</div>
+<script>
+let position=45;
+let cash=5000;
+function move(amount){
+position=Math.max(5,Math.min(90,position+amount));
+document.getElementById("person").style.left=position+"%";
+}
+function work(){
+cash+=500;
+document.querySelector(".info span").textContent="💰 Cash: KSh "+cash.toLocaleString();
+document.getElementById("message").textContent="Great job! You earned KSh 500.";
+}
+</script>
+</body>
+</html>
